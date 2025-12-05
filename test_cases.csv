@@ -1,0 +1,36 @@
+Test No,Test Name,Pre-condition,Steps,Result,Automated
+TC007,Create Pet,None,Send POST request to /pet with pet details,"Status 200, Pet created",Yes
+TC008,Get Pet,Pet exists,Send GET request to /pet/{petId},"Status 200, Pet details returned",Yes
+TC009,Update Pet,Pet exists,Send PUT request to /pet with new details,Status 200,Yes
+TC010,Find Pets,None,Send GET request to /pet/findByStatus,"Status 200, List of pets returned",Yes
+TC011,Delete Pet,Pet exists,Send DELETE request to /pet/{petId},Status 200,Yes
+TC016,Upload Image,Pet exists,Send POST request to /pet/{petId}/uploadImage,"Status 200, Image uploaded",Yes
+TC017,Create Pet (Invalid),None,Send POST request to /pet with missing required fields,"Status 405, Invalid input",Yes
+TC018,Get Pet (Not Found),None,Send GET request to /pet/{petId} with non-existent ID,"Status 404, Pet not found",Yes
+TC019,Update Pet (Invalid ID),None,Send PUT request to /pet with non-existent ID,"Status 404, Pet not found",Yes
+TC020,Delete Pet (Invalid ID),None,Send DELETE request to /pet/{petId} with non-existent ID,"Status 404, Pet not found",Yes
+TC034,Create Pet (Max Length Name),None,Send POST request to /pet with very long name,"Status 200 or 400 (Boundary Check)",Yes
+TC035,Create Pet (Special Characters),None,Send POST request to /pet with special chars in name,"Status 200 or 400 (Edge Case)",Yes
+TC012,Get Inventory,None,Send GET request to /store/inventory,"Status 200, Map of status counts",Yes
+TC013,Place Order,Pet exists,Send POST request to /store/order,"Status 200, Order returned",Yes
+TC014,Get Order,Order exists,Send GET request to /store/order/{orderId},"Status 200, Order details returned",Yes
+TC015,Delete Order,Order exists,Send DELETE request to /store/order/{orderId},Status 200,Yes
+TC021,Place Order (Invalid Date),Pet exists,Send POST request to /store/order with invalid shipDate,"Status 400, Invalid Order",Yes
+TC022,Place Order (Invalid Quantity),Pet exists,Send POST request to /store/order with quantity 0,"Status 400, Invalid Order",Yes
+TC023,Place Order (Non-existent Pet),None,Send POST request to /store/order with non-existent petId,"Status 404, Pet not found",Yes
+TC024,Get Order (Not Found),None,Send GET request to /store/order/{orderId} with non-existent ID,"Status 404, Order not found",Yes
+TC025,Delete Order (Not Found),None,Send DELETE request to /store/order/{orderId} with non-existent ID,"Status 404, Order not found",Yes
+TC003,Create User,None,Send POST request to /user with user details,"Status 200/201, User ID returned",Yes
+TC004,Get User,User exists,Send GET request to /user/{username},"Status 200, User details returned",Yes
+TC005,Update User,User exists,Send PUT request to /user/{username} with new details,Status 200,Yes
+TC006,Delete User,User exists,Send DELETE request to /user/{username},Status 200,Yes
+TC026,Create Users with Array,None,Send POST request to /user/createWithArray with list of users,"Status 200, Users created",Yes
+TC027,Create Users with List,None,Send POST request to /user/createWithList with list of users,"Status 200, Users created",Yes
+TC028,Get User (Not Found),None,Send GET request to /user/{username} with non-existent username,"Status 404, User not found",Yes
+TC029,Update User (Not Found),None,Send PUT request to /user/{username} with non-existent username,"Status 404, User not found",Yes
+TC030,Delete User (Not Found),None,Send DELETE request to /user/{username} with non-existent username,"Status 404, User not found",Yes
+TC033,Create User (Duplicate),User exists,Send POST request to /user with existing username,"Status 409/400, User already exists",Yes
+TC001,User Login,None,Send POST request to /user/login with valid credentials,"Status 200, Session token returned",Yes
+TC002,User Logout,User logged in,Send GET request to /user/logout,Status 200,Yes
+TC031,User Login (Invalid Credentials),None,Send POST request to /user/login with wrong password,"Status 401/403, Unauthorized",Yes
+TC032,User Login (Empty Credentials),None,Send POST request to /user/login with empty fields,"Status 400, Bad Request",Yes
